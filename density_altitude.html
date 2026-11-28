@@ -259,10 +259,10 @@ const SITE = {
     <a id="hourlyLink" href="#"></a>,
     with surface pressure from
     <a id="pressureLink" href="#">Open Meteo</a> matched to the nearest forecast hour.
-    If dewpoint in current observation is missing, a dewpoint is computed from the temperature
-    and relative humidity from the model forecast for the current time.
+    If the dewpoint is missing in the current observation, it is fetched from the model forecast for the current time.
     If no pressure value can be matched within 90 minutes of an hour, density altitude 
-    and pressure altitude for that hour are shown as <b>N/A</b>.  </div>
+    and pressure altitude for that hour are shown as <b>N/A</b>.
+  </div>
   <div class="note-box">
     Density altitude is computed from actual air density rather than the FAA's dry-air rule of thumb: dewpoint
     gives the saturation vapor pressure (Tetens formula), which combines with temperature and pressure into a
