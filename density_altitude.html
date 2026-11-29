@@ -563,8 +563,8 @@ async function load(){
         if (useDewC == null){
           dewSrcLabel = 'Dew Point missing, using site default relative humidity';
         }
-        const currentModelTF = cToF(currentModelTC);
-        const currentModelDPF = (currentModelDP != null)? cToF(currentModelDP) : null;
+        const currentModelTF  = (currentModelTC == null)? null : cToF(currentModelTC);
+        const currentModelDPF = (currentModelDP == null)? null : cToF(currentModelDP);
         const currentCalc = densityAltitudeFt(currentPressureHpa, currentTempC, useDewC);
         const currentModelDA = densityAltitudeFt(currentPressureHpa, currentModelTC, currentModelDP);
         const currentElevDeltaFt = FIELD_ELEV_FT - OBS_ELEV_FT;
