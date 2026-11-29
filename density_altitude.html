@@ -565,8 +565,14 @@ async function load(){
         }
         const currentModelTF  = (currentModelTC == null)? null : cToF(currentModelTC);
         const currentModelDPF = (currentModelDP == null)? null : cToF(currentModelDP);
-        const currentCalc = densityAltitudeFt(currentPressureHpa, currentTempC, useDewC);
-        const currentModelDA = densityAltitudeFt(currentPressureHpa, currentModelTC, currentModelDP);
+        let currentCalc = null;
+        if (currentPressureHpa != null && currentTempC != null && useDewC != null){
+          currentCalc = densityAltitudeFt(currentPressureHpa, currentTempC, useDewC);
+        }
+        let currentModelDA = null;
+        if (currentPressureHpa != null && currentModelTC != null && currentModelDP != null){
+          currentModelDA = densityAltitudeFt(currentPressureHpa, currentModelTC, currentModelDP);
+        }
         const currentElevDeltaFt = FIELD_ELEV_FT - OBS_ELEV_FT;
         currentObs = {
           stationId: OBS_ID,
@@ -647,10 +653,9 @@ function render(){
     const deltaLabel = currentObs.elevDeltaFt >= 0 ? `+${fmt(currentObs.elevDeltaFt)}` : fmt(currentObs.elevDeltaFt);
     const pressureLabel = currentObs.pressureSource === 'station' ? 'station pressure' : 'derived station pressure';
     const dewPtSrcLabel = currentObs.DPlbl;
-    const modelTFlbl = (currentObs.modelTF != null)? fmt(currentObs.modelTF, 0) : 'N/A';
-    //const modelRHlbl = currentObs.modelRH;
+    const modelTFlbl  = (currentObs.modelTF  != null)? fmt(currentObs.modelTF, 0)  : 'N/A';
     const modelDPFlbl = (currentObs.modelDPF != null)? fmt(currentObs.modelDPF, 0) : 'N/A';
-    const modelDAlbl = fmt(currentObs.modelDA,0);
+    const modelDAlbl  = (currentObs.modelDA  != null)? fmt(currentObs.modelDA, 0)  : 'N/A';
     daNowNote.textContent =
       `${currentObs.stationId} METAR ${deltaLabel} ft to ${SITE.shortName} · ${pressureLabel} · ${dewPtSrcLabel} · Model Temp: ${modelTFlbl}, DP: ${modelDPFlbl}, DA: ${modelDAlbl}`;
   } else {
