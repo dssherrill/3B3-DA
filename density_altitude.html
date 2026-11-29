@@ -517,10 +517,15 @@ async function load(){
       return {time, tempC, dewC, pressure: pressureHpa, pressureMissing, pa, da};
     }).filter(h => h.da === null || isFinite(h.da));
 
-    const nowIdx = currentHourIndex();
-    const forecastNow = rawHours[nowIdx];
-    const currentModelTC = forecastNow.tempC;
-    const currentModelDP = forecastNow.dewC;
+    let forecastNow = null;
+    let currentModelTC = null;
+    let currentModelDP = null;
+    if(rawHours.length){
+      const nowIdx = currentHourIndex();
+      forecastNow = rawHours[nowIdx];
+      currentModelTC = forecastNow.tempC;
+      currentModelDP = forecastNow.dewC;
+    }
 
     currentObs = null;
     if(currentData){
@@ -642,9 +647,9 @@ function render(){
     const deltaLabel = currentObs.elevDeltaFt >= 0 ? `+${fmt(currentObs.elevDeltaFt)}` : fmt(currentObs.elevDeltaFt);
     const pressureLabel = currentObs.pressureSource === 'station' ? 'station pressure' : 'derived station pressure';
     const dewPtSrcLabel = currentObs.DPlbl;
-    const modelTFlbl = fmt(currentObs.modelTF,0);
+    const modelTFlbl = (currentObs.modelTF != null)? fmt(currentObs.modelTF, 0) : 'N/A';
     //const modelRHlbl = currentObs.modelRH;
-    const modelDPFlbl = fmt(currentObs.modelDPF,0);
+    const modelDPFlbl = (currentObs.modelDPF != null)? fmt(currentObs.modelDPF, 0) : 'N/A';
     const modelDAlbl = fmt(currentObs.modelDA,0);
     daNowNote.textContent =
       `${currentObs.stationId} METAR ${deltaLabel} ft to ${SITE.shortName} · ${pressureLabel} · ${dewPtSrcLabel} · Model Temp: ${modelTFlbl}, DP: ${modelDPFlbl}, DA: ${modelDAlbl}`;
