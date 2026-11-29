@@ -517,10 +517,6 @@ async function load(){
       return {time, tempC, dewC, pressure: pressureHpa, pressureMissing, pa, da};
     }).filter(h => h.da === null || isFinite(h.da));
 
-    if(!currentObs && !rawHours.length){
-      throw new Error('No usable current or forecast weather data was returned.');
-    }
-
     const nowIdx = currentHourIndex();
     const forecastNow = rawHours[nowIdx];
     const currentModelTC = forecastNow.tempC;
@@ -559,8 +555,11 @@ async function load(){
           if (useDewC > currentTempC) { useDewC = currentTempC; }
           dewSrcLabel = 'Dew Point missing in observation, taken from current *** MODEL ***';
         }
+        if (useDewC == null){
+          dewSrcLabel = 'Dew Point missing, using site default relative humidity';
+        }
         const currentModelTF = cToF(currentModelTC);
-        const currentModelDPF = cToF(currentModelDP);
+        const currentModelDPF = (currentModelDP != null)? cToF(currentModelDP) : null;
         const currentCalc = densityAltitudeFt(currentPressureHpa, currentTempC, useDewC);
         const currentModelDA = densityAltitudeFt(currentPressureHpa, currentModelTC, currentModelDP);
         const currentElevDeltaFt = FIELD_ELEV_FT - OBS_ELEV_FT;
@@ -587,6 +586,10 @@ async function load(){
       } else {
         unavailable.push(`${OBS_ID} latest observation is missing temperature or pressure.`);
       }
+    }
+
+    if(!currentObs && !rawHours.length){
+      throw new Error('No usable current or forecast weather data was returned.');
     }
 
     document.getElementById('locName').textContent = `elev. ${fmt(elevFt)} ft MSL`;
